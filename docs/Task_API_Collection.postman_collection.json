@@ -1,0 +1,573 @@
+{
+	"info": {
+		"_postman_id": "task-api-collection-v1",
+		"name": "Task API - Randstad4",
+		"description": "Colección completa de endpoints para el API de gestión de Tareas.\n\n## Características\n- CRUD completo de tareas\n- Validación de datos\n- Respuestas JSON estandarizadas\n- Route Model Binding\n\n## Base URL\n`http://localhost:8000/api`\n\n## Campos de Task\n- **id**: Integer (auto-generado)\n- **title**: String (requerido, max: 255)\n- **description**: String (opcional)\n- **status**: Enum (pendiente, en progreso, completada) - Default: pendiente\n- **created_at**: Timestamp\n- **updated_at**: Timestamp",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Tasks",
+			"item": [
+				{
+					"name": "Listar todas las tareas",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/tasks",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tasks"
+							]
+						},
+						"description": "Obtiene un listado de todas las tareas existentes.\n\n### Respuesta exitosa (200)\n```json\n{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"title\": \"Primera tarea\",\n      \"description\": \"Descripción de la primera tarea\",\n      \"status\": \"pendiente\",\n      \"created_at\": \"2024-01-01T10:00:00.000000Z\",\n      \"updated_at\": \"2024-01-01T10:00:00.000000Z\"\n    }\n  ]\n}\n```"
+					},
+					"response": []
+				},
+				{
+					"name": "Crear nueva tarea",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Nueva tarea de ejemplo\",\n  \"description\": \"Esta es una descripción detallada de la tarea\",\n  \"status\": \"pendiente\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/tasks",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tasks"
+							]
+						},
+						"description": "Crea una nueva tarea en el sistema.\n\n### Campos requeridos\n- **title**: String (max: 255 caracteres)\n\n### Campos opcionales\n- **description**: String\n- **status**: Enum (pendiente, en progreso, completada) - Default: pendiente\n\n### Respuesta exitosa (201)\n```json\n{\n  \"data\": {\n    \"id\": 1,\n    \"title\": \"Nueva tarea de ejemplo\",\n    \"description\": \"Esta es una descripción detallada de la tarea\",\n    \"status\": \"pendiente\",\n    \"created_at\": \"2024-01-01T10:00:00.000000Z\",\n    \"updated_at\": \"2024-01-01T10:00:00.000000Z\"\n  }\n}\n```\n\n### Errores de validación (422)\n```json\n{\n  \"message\": \"El campo title es requerido.\",\n  \"errors\": {\n    \"title\": [\"El campo title es requerido.\"]\n  }\n}\n```"
+					},
+					"response": []
+				},
+				{
+					"name": "Crear tarea sin descripción",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Tarea sin descripción\",\n  \"status\": \"en progreso\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/tasks",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tasks"
+							]
+						},
+						"description": "Ejemplo de creación de tarea sin el campo opcional description."
+					},
+					"response": []
+				},
+				{
+					"name": "Crear tarea sin status (usa default)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Tarea con status por defecto\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/tasks",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tasks"
+							]
+						},
+						"description": "Cuando no se especifica status, se asigna automáticamente 'pendiente'."
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener tarea por ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/tasks/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tasks",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1",
+									"description": "ID de la tarea"
+								}
+							]
+						},
+						"description": "Obtiene los detalles de una tarea específica por su ID.\n\n### Respuesta exitosa (200)\n```json\n{\n  \"data\": {\n    \"id\": 1,\n    \"title\": \"Tarea específica\",\n    \"description\": \"Descripción específica\",\n    \"status\": \"pendiente\",\n    \"created_at\": \"2024-01-01T10:00:00.000000Z\",\n    \"updated_at\": \"2024-01-01T10:00:00.000000Z\"\n  }\n}\n```\n\n### Error cuando no existe (404)\n```json\n{\n  \"message\": \"No query results for model [App\\\\Models\\\\Task] 1\"\n}\n```"
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar tarea completa",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Título actualizado\",\n  \"description\": \"Descripción actualizada\",\n  \"status\": \"completada\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/tasks/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tasks",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1",
+									"description": "ID de la tarea a actualizar"
+								}
+							]
+						},
+						"description": "Actualiza todos los campos de una tarea existente.\n\n### Validaciones\n- **title**: String (max: 255 caracteres)\n- **description**: String (opcional)\n- **status**: Enum (pendiente, en progreso, completada)\n\n### Respuesta exitosa (200)\n```json\n{\n  \"data\": {\n    \"id\": 1,\n    \"title\": \"Título actualizado\",\n    \"description\": \"Descripción actualizada\",\n    \"status\": \"completada\",\n    \"created_at\": \"2024-01-01T10:00:00.000000Z\",\n    \"updated_at\": \"2024-01-01T11:00:00.000000Z\"\n  }\n}\n```"
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar tarea parcial (solo título)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Solo actualizo el título\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/tasks/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tasks",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1",
+									"description": "ID de la tarea a actualizar"
+								}
+							]
+						},
+						"description": "Permite actualización parcial. Solo se actualizan los campos enviados."
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar tarea parcial (solo status)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"completada\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/tasks/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tasks",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1",
+									"description": "ID de la tarea a actualizar"
+								}
+							]
+						},
+						"description": "Ejemplo de actualización solo del estado de la tarea."
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar tarea",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/tasks/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tasks",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1",
+									"description": "ID de la tarea a eliminar"
+								}
+							]
+						},
+						"description": "Elimina una tarea del sistema.\n\n### Respuesta exitosa (200)\n```json\n{\n  \"mensaje\": \"Tarea eliminada exitosamente\",\n  \"deleted_id\": 1\n}\n```\n\n### Error cuando no existe (404)\n```json\n{\n  \"message\": \"No query results for model [App\\\\Models\\\\Task] 1\"\n}\n```"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints para gestión completa de tareas (CRUD)"
+		},
+		{
+			"name": "Ejemplos de Errores",
+			"item": [
+				{
+					"name": "Error: Título vacío",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"description\": \"Tarea sin título\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/tasks",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tasks"
+							]
+						},
+						"description": "Debe retornar error 422 porque title es requerido."
+					},
+					"response": []
+				},
+				{
+					"name": "Error: Título muy largo",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"a\".repeat(256)\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/tasks",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tasks"
+							]
+						},
+						"description": "Debe retornar error 422 porque title excede 255 caracteres."
+					},
+					"response": []
+				},
+				{
+					"name": "Error: Status inválido",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Tarea con status inválido\",\n  \"status\": \"terminada\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/tasks",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tasks"
+							]
+						},
+						"description": "Debe retornar error 422. Status válidos: pendiente, en progreso, completada."
+					},
+					"response": []
+				},
+				{
+					"name": "Error: Tarea no encontrada (GET)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/tasks/999999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tasks",
+								"999999"
+							]
+						},
+						"description": "Debe retornar error 404 cuando la tarea no existe."
+					},
+					"response": []
+				},
+				{
+					"name": "Error: Tarea no encontrada (UPDATE)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Nuevo título\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/tasks/999999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tasks",
+								"999999"
+							]
+						},
+						"description": "Debe retornar error 404 cuando se intenta actualizar una tarea inexistente."
+					},
+					"response": []
+				},
+				{
+					"name": "Error: Tarea no encontrada (DELETE)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/tasks/999999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tasks",
+								"999999"
+							]
+						},
+						"description": "Debe retornar error 404 cuando se intenta eliminar una tarea inexistente."
+					},
+					"response": []
+				}
+			],
+			"description": "Colección de requests que demuestran los diferentes errores de validación"
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000/api",
+			"type": "string"
+		}
+	]
+}
+
